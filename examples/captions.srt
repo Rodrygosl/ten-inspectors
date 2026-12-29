@@ -1,0 +1,19 @@
+1
+00:00:00,100 --> 00:00:01,900
+The clock struck yesterday!
+
+2
+00:00:02,000 --> 00:00:03,900
+Theo stared. It was ticking backwards.
+
+3
+00:00:04,000 --> 00:00:06,900
+Every tick, the platform got younger.
+
+4
+00:00:07,000 --> 00:00:08,900
+But the clock was protecting the town.
+
+5
+00:00:09,000 --> 00:00:09,900
+Turn the key?
