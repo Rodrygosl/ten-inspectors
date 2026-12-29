@@ -1,0 +1,46 @@
+name: Ten Inspectors video QC
+description: Run the 10-inspector pre-publish QC gate on a video file
+author: Rodrigo da Silva Luz
+inputs:
+  file:
+    description: Video file to inspect
+    required: true
+  preset:
+    description: shorts, reels, tiktok, youtube or generic
+    default: shorts
+  captions:
+    description: Optional caption file (.srt/.vtt)
+    default: ""
+  script:
+    description: Optional beat sheet (.md/.txt)
+    default: ""
+  strict:
+    description: Fail on warnings too
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - name: Install ffmpeg and ten-inspectors
+      shell: bash
+      run: |
+        if ! command -v ffmpeg >/dev/null; then
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+        fi
+        pip install "${{ github.action_path }}"
+    - name: Inspect
+      shell: bash
+      env:
+        TI_FILE: ${{ inputs.file }}
+        TI_PRESET: ${{ inputs.preset }}
+        TI_CAPTIONS: ${{ inputs.captions }}
+        TI_SCRIPT: ${{ inputs.script }}
+        TI_STRICT: ${{ inputs.strict }}
+      run: |
+        args=(check "$TI_FILE" --preset "$TI_PRESET")
+        [ -n "$TI_CAPTIONS" ] && args+=(--captions "$TI_CAPTIONS")
+        [ -n "$TI_SCRIPT" ] && args+=(--script "$TI_SCRIPT")
+        [ "$TI_STRICT" = "true" ] && args+=(--strict)
+        ten-inspectors "${args[@]}"
+branding:
+  icon: check-circle
+  color: green
